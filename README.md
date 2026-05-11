@@ -2,7 +2,38 @@
 
 ![Claude OS — Unlimited Power: Agentic OS with data, context, agents and automation working together](doc/cover.png)
 
-**A one-page, read-only operator console for your AI tool stack.**
+## O que é
+
+**Claude OS é um painel pessoal, read-only, que conecta tudo que você usa de IA em uma tela só.**
+
+Você paga Claude, ChatGPT, OpenRouter, Pinecone, Obsidian, OpenClaw — mas não sabe quanto usa, quanto gasta, quanto economiza, ou o que melhorar. O Claude OS lê os arquivos que essas ferramentas já deixam no seu computador e responde isso em um dashboard único.
+
+**Em uma frase:** seu agentic OS — dados, contexto, agentes, skills, memória, segurança, hooks e automações trabalhando juntos.
+
+### O que ele te mostra
+
+- **Quanto você gastou** em IA nos últimos 7 dias (valor equivalente em API)
+- **Quanto você economizou** com skills (invocações × tempo × sua hora)
+- **ROI líquido** = economia − gasto, com Operator Score
+- **Grafo 3D da sua memória** (Obsidian + memórias do Claude Code + Pinecone)
+- **Dream diário às 7h** — uma IA olha suas últimas 24h e prescreve as 4 ações de maior impacto pra hoje
+- **Skills, integrações, modelos** — Opus/Sonnet/Haiku, plugins, MCP servers, vector indexes
+
+### Para quem
+
+Operadores que rodam um stack multi-ferramenta (Claude Code + ChatGPT + Codex + Obsidian + Pinecone + …) e querem ver, em uma tela, **quanto disso tudo está realmente valendo a pena**.
+
+### Como funciona, em alto nível
+
+```
+suas pastas locais     →    aggregator script    →    live-data.json    →    dashboard
+(~/.claude/, Obsidian,      (único leitor de            (gitignored,           (localhost:8081)
+ Pinecone, OpenRouter)      disco, anonimiza)           só fica na sua máquina)
+```
+
+Nada sai do seu computador. Sem telemetria. As únicas chamadas externas são pra APIs que **você** configurou.
+
+---
 
 > ## 🍎 macOS-only project
 >
