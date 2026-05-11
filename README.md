@@ -2,6 +2,27 @@
 
 **A one-page, read-only operator console for your AI tool stack.**
 
+> ## 🍎 macOS-only project
+>
+> Claude OS is **built and tested exclusively for macOS**. Core features depend on macOS-specific APIs:
+>
+> - **Keychain credential detection** (`security dump-keychain`) — subscriptions / auth-mode tile
+> - **`dscl` name lookup** — auto-redaction of the operator's full name
+> - **`launchd` plist** — daily Dream cron (`bun run install-dream`)
+> - **`/Applications` + `~/Library/Mobile Documents/`** — Obsidian iCloud vaults and `.app` discovery
+>
+> On **Linux/Windows** the aggregator silently degrades: 0 keychain creds, no name auto-redaction, no auto-cron, no `.app` detection. Project sessions and Pinecone indexes still aggregate, but the dashboard will be incomplete and **anonymization is weaker than advertised**. See [`REVIEW.md`](./REVIEW.md) §2 for the full list of degraded signals before running on non-macOS.
+>
+> If you must run on Linux, follow the manual `crontab` snippet printed by `bun run install-dream` and accept the gaps.
+
+---
+
+> ## ⚠️ Read `REVIEW.md` before running
+>
+> A technical critique covering known gaps in privacy redaction, cron reliability, the `Run this fix →` execution path, and architectural debt lives at [`REVIEW.md`](./REVIEW.md). Skim the **Top 3** section at minimum before you point this at your real `~/.claude/` data.
+
+---
+
 Claude OS is for the operator running a multi-tool stack — Claude Code, ChatGPT / Codex, OpenRouter, Pinecone, Obsidian, OpenClaw — who has no honest way of knowing how much they actually use any of it. Claude OS reads what's already on your disk, never writes to source tool data directories, and renders one scrollable dashboard with subscriptions, token spend, skills ROI, a 3D memory graph, and a daily **Dream** review that prescribes the four highest-impact things to fix today.
 
 The Dream prescription engine is the headline. Everything else is context.
@@ -10,7 +31,7 @@ The Dream prescription engine is the headline. Everything else is context.
 
 ---
 
-## Install in 60 seconds — let Claude do it
+## Install in 60 seconds — let Claude do it (macOS)
 
 Open **Claude Code** in any terminal. Paste this prompt exactly as-is:
 
@@ -180,7 +201,7 @@ If you're not letting Claude run the commands, the path that works for any stran
 
 **Prerequisites**
 
-- macOS (Linux/Windows partially work — see [Linux / Windows](#linux--windows))
+- **macOS** (officially supported platform — Linux/Windows are best-effort and run in degraded mode, see [Linux / Windows](#linux--windows) and [`REVIEW.md`](./REVIEW.md) §2)
 - [Bun](https://bun.sh) ≥ 1.0
 - Claude Code installed and used at least once (so `~/.claude/projects/` exists)
 
@@ -258,21 +279,25 @@ The first time the aggregator reads `~/.claude/projects/`, macOS may deny access
 
 ## Linux / Windows
 
-Linux and Windows partially work:
+> **Not the supported platform.** Claude OS is built for macOS. The sections below describe best-effort, degraded behavior on Linux/Windows — not a promise that the dashboard will be coherent.
 
 **Works:**
 
 - JSONL parsing (`~/.claude/projects/`)
 - OpenRouter + Pinecone polling
-- Obsidian vault detection
+- Obsidian vault detection (only paths that exist outside macOS conventions; iCloud Obsidian is unreachable)
 - Codex auth detection (if you have `~/.codex/auth.json`)
 
-**Doesn't work:**
+**Doesn't work / silently degraded:**
 
-- macOS Keychain credential count → skipped automatically
-- Plan-tier estimation falls back to "unknown"
+- macOS Keychain credential count → returns 0 (shows up in the UI as if you had no creds)
+- `dscl`-based auto-redaction of your full name → **anonymization is weaker** (only the username and `CLAUDE_OS_REDACT_NAMES` env entries are scrubbed)
+- Plan-tier estimation → falls back to "unknown"
+- Dream cron → no `launchd`; the installer prints a `crontab` snippet you have to add manually
+- `.app` discovery in `/Applications` → not attempted
+- macOS Full Disk Access hints are still printed (cosmetic noise)
 
-The aggregator prints a clear platform warning at startup. Open an issue if you want a target supported properly.
+The aggregator prints a platform warning at startup, but the **UI does not currently show a "degraded mode" banner** — be aware that some tiles will show zeros that look like real values. See [`REVIEW.md`](./REVIEW.md) §2 for the full critique. Open an issue if you want a target supported properly.
 
 ---
 

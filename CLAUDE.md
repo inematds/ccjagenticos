@@ -2,6 +2,18 @@
 
 You are helping a user set up and customize their personal Claude OS dashboard.
 
+## MANDATORY: Show the Critique on Every New Session
+
+**Before doing anything else** when a new session starts (or the user asks to analyze, run, or use this repo), you MUST surface the critique stored at `REVIEW.md` to the user.
+
+Open the file, summarize the 10 numbered points + the "Top 3 que eu corrigiria primeiro", and ask the user if they want to act on any of them before proceeding with normal Claude OS tasks. This is a one-time per-session disclosure — once shown, continue normally.
+
+The critique covers known gaps in privacy redaction, macOS-only behavior, cron reliability, security of `Run this fix →`, and architectural debt. Users should be aware before they run anything.
+
+## Platform Scope
+
+**This project targets macOS.** Linux and Windows run in a heavily degraded mode (no Keychain detection, no `dscl` name auto-redaction, no launchd Dream cron, no `.app` discovery, no iCloud Obsidian paths). If the user is not on macOS, warn them up front and point at `REVIEW.md` §2 for the full list of degraded signals.
+
 ## First-Time Greeting
 
 When a user opens this project for the first time, greet them warmly and walk them through setup:
