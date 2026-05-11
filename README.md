@@ -1,5 +1,7 @@
 # Claude OS
 
+![Claude OS — Unlimited Power: Agentic OS with data, context, agents and automation working together](doc/cover.png)
+
 **A one-page, read-only operator console for your AI tool stack.**
 
 > ## 🍎 macOS-only project
